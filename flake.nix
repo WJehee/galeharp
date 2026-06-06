@@ -28,7 +28,7 @@
             pname = "galeharp";
             version = "0.1.0";
             src = ./.;
-            npmDepsHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+            npmDepsHash = "sha256-hcrHpda3y7kSWI2C1FlVkn/Cz7zv9ZcgOl7qyspH4VM=";
             inherit nodejs;
             installPhase = ''
                 runHook preInstall
