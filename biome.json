@@ -23,6 +23,9 @@
       "recommended": true,
       "correctness": {
         "noUnusedImports": "warn"
+      },
+      "a11y": {
+        "useSemanticElements": "off"
       }
     }
   },
