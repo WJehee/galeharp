@@ -1,11 +1,11 @@
 import { HexFlowerBoard } from "@/components/HexFlowerBoard";
-import { allTags } from "@/data/sounds";
-import { matchSoundscape } from "@/engine/match";
+import { categories, soundById } from "@/data/sounds";
 import { getNode } from "@/engine/navigate";
 import { exportFlower } from "@/engine/serialize";
+import { buildSoundscape } from "@/engine/soundscape";
 import { useSoundStore } from "@/stores/sound";
 import type { HexFlower, HexNode } from "@/types/engine";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import styles from "./Editor.module.css";
 
 interface EditorProps {
@@ -26,7 +26,6 @@ export function Editor({
 }: EditorProps) {
   const [draft, setDraft] = useState<HexFlower>(() => structuredClone(initial));
   const [selectedId, setSelectedId] = useState<number>(initial.start);
-  const [tagDraft, setTagDraft] = useState("");
   const applyMix = useSoundStore((s) => s.applyMix);
 
   const node = getNode(draft, selectedId);
@@ -40,30 +39,31 @@ export function Editor({
       nodes: d.nodes.map((n) => (n.id === selectedId ? { ...n, ...patch } : n)),
     }));
 
-  const addTag = (raw: string) => {
-    const tag = raw.trim().toLowerCase();
-    if (!tag || !node || node.tags.includes(tag)) return;
-    updateNode({ tags: [...node.tags, tag] });
-    setTagDraft("");
+  const DEFAULT_VOLUME = 0.7;
+
+  const toggleSound = (id: string) => {
+    if (!node) return;
+    const sounds = { ...node.sounds };
+    if (id in sounds) {
+      delete sounds[id];
+    } else {
+      sounds[id] = DEFAULT_VOLUME;
+    }
+    updateNode({ sounds });
   };
 
-  const removeTag = (tag: string) => {
+  const setSoundVolume = (id: string, volume: number) => {
     if (!node) return;
-    updateNode({ tags: node.tags.filter((t) => t !== tag) });
+    updateNode({ sounds: { ...node.sounds, [id]: volume } });
   };
 
   const previewNode = () => {
     if (!node) return;
-    applyMix(matchSoundscape(node.tags, node.intensity ?? 0.7));
+    applyMix(buildSoundscape(node.sounds));
   };
 
-  const matched = useMemo(
-    () =>
-      node
-        ? Object.keys(matchSoundscape(node.tags, node.intensity ?? 0.7))
-        : [],
-    [node],
-  );
+  const selectedSounds = node ? Object.entries(node.sounds) : [];
+  const selectedCount = selectedSounds.length;
 
   const download = () => {
     const blob = new Blob([exportFlower(draft)], { type: "application/json" });
@@ -163,55 +163,62 @@ export function Editor({
                 />
               </label>
             </div>
-            <label className={styles.field}>
-              <span>
-                Intensity {Math.round((node.intensity ?? 0.7) * 100)}%
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={node.intensity ?? 0.7}
-                onChange={(e) =>
-                  updateNode({ intensity: Number(e.target.value) })
-                }
-              />
-            </label>
-
             <div className={styles.field}>
-              <span>Tags</span>
-              <ul className={styles.tags}>
-                {node.tags.map((tag) => (
-                  <li key={tag} className={styles.tag}>
-                    {tag}
-                    <button
-                      type="button"
-                      aria-label={`Remove ${tag}`}
-                      onClick={() => removeTag(tag)}
-                    >
-                      ×
-                    </button>
-                  </li>
+              <span>Sounds</span>
+              {selectedSounds.length > 0 ? (
+                <ul className={styles.soundLevels}>
+                  {selectedSounds.map(([id, volume]) => (
+                    <li key={id} className={styles.soundLevel}>
+                      <span className={styles.soundLevelName}>
+                        {soundById.get(id)?.label ?? id}
+                      </span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step={0.05}
+                        value={volume}
+                        aria-label={`${soundById.get(id)?.label ?? id} volume`}
+                        onChange={(e) =>
+                          setSoundVolume(id, Number(e.target.value))
+                        }
+                      />
+                      <span className={styles.soundLevelValue}>
+                        {Math.round(volume * 100)}%
+                      </span>
+                      <button
+                        type="button"
+                        className={styles.soundLevelRemove}
+                        aria-label={`Remove ${soundById.get(id)?.label ?? id}`}
+                        onClick={() => toggleSound(id)}
+                      >
+                        ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className={styles.empty}>No sounds selected yet.</p>
+              )}
+              <div className={styles.soundPicker}>
+                {categories.map((category) => (
+                  <fieldset key={category.id} className={styles.soundGroup}>
+                    <legend className={styles.soundGroupTitle}>
+                      {category.title}
+                    </legend>
+                    {category.sounds.map((sound) => (
+                      <label key={sound.id} className={styles.soundOption}>
+                        <input
+                          type="checkbox"
+                          checked={sound.id in node.sounds}
+                          onChange={() => toggleSound(sound.id)}
+                        />
+                        {sound.label}
+                      </label>
+                    ))}
+                  </fieldset>
                 ))}
-              </ul>
-              <input
-                list="galeharp-tags"
-                value={tagDraft}
-                placeholder="add a tag and press Enter"
-                onChange={(e) => setTagDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addTag(tagDraft);
-                  }
-                }}
-              />
-              <datalist id="galeharp-tags">
-                {allTags.map((t) => (
-                  <option key={t} value={t} />
-                ))}
-              </datalist>
+              </div>
             </div>
 
             <div className={styles.previewRow}>
@@ -223,7 +230,7 @@ export function Editor({
                 ▶ Preview soundscape
               </button>
               <span className={styles.previewCount}>
-                {matched.length} sound{matched.length === 1 ? "" : "s"}
+                {selectedCount} sound{selectedCount === 1 ? "" : "s"}
               </span>
             </div>
           </section>

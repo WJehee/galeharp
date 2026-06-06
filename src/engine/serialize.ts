@@ -25,19 +25,25 @@ function parseNode(raw: unknown, index: number): HexNode {
   const o = raw as Record<string, unknown>;
   if (typeof o.id !== "number") fail(`node ${index} is missing a numeric id`);
 
-  const tags = Array.isArray(o.tags)
-    ? o.tags.map((t, i) => asString(t, `node ${o.id} tag ${i}`))
-    : [];
+  const sounds: Record<string, number> = {};
+  if (o.sounds && typeof o.sounds === "object" && !Array.isArray(o.sounds)) {
+    for (const [id, vol] of Object.entries(
+      o.sounds as Record<string, unknown>,
+    )) {
+      if (typeof vol !== "number")
+        fail(`node ${o.id} sound "${id}" must be a number`);
+      sounds[id] = vol;
+    }
+  }
 
   const node: HexNode = {
     id: o.id,
     label: asString(o.label ?? `Cell ${o.id}`, `node ${o.id} label`),
-    tags,
+    sounds,
   };
   if (typeof o.description === "string") node.description = o.description;
   if (typeof o.color === "string") node.color = o.color;
   if (typeof o.icon === "string") node.icon = o.icon;
-  if (typeof o.intensity === "number") node.intensity = o.intensity;
   if (o.map && typeof o.map === "object") {
     node.map = o.map as HexNode["map"];
   }

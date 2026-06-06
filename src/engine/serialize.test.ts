@@ -10,7 +10,7 @@ describe("flower serialization", () => {
     expect(parsed.roll).toBe(SPRING_FLOWER.roll);
     expect(parsed.start).toBe(SPRING_FLOWER.start);
     expect(parsed.nodes).toHaveLength(SPRING_FLOWER.nodes.length);
-    expect(parsed.nodes[0].tags).toEqual(SPRING_FLOWER.nodes[0].tags);
+    expect(parsed.nodes[0].sounds).toEqual(SPRING_FLOWER.nodes[0].sounds);
   });
 
   it("strips the builtIn flag on import", () => {
@@ -27,7 +27,7 @@ describe("flower serialization", () => {
   it("rejects an invalid direction", () => {
     const bad = JSON.stringify({
       name: "Bad",
-      nodes: [{ id: 1, label: "x", tags: [] }],
+      nodes: [{ id: 1, label: "x", sounds: {} }],
       directions: { "2": "sideways" },
     });
     expect(() => parseFlower(bad)).toThrow();
@@ -35,7 +35,7 @@ describe("flower serialization", () => {
 
   it("fills sensible defaults for a minimal flower", () => {
     const minimal = JSON.stringify({
-      nodes: [{ id: 1, label: "Only", tags: ["rain"] }],
+      nodes: [{ id: 1, label: "Only", sounds: { "light-rain": 0.6 } }],
     });
     const parsed = parseFlower(minimal);
     expect(parsed.roll).toBe("2d6");

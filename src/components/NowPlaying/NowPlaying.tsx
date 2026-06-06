@@ -13,7 +13,13 @@ export function NowPlaying() {
   const play = useSoundStore((s) => s.play);
   const pause = useSoundStore((s) => s.pause);
 
-  const entries = Object.entries(mix).sort((a, b) => b[1] - a[1]);
+  // Sort alphabetically by display name so a row keeps its place when its
+  // volume changes (falls back to the id, as the row label does).
+  const entries = Object.entries(mix).sort(([idA], [idB]) => {
+    const nameA = soundById.get(idA)?.label ?? idA;
+    const nameB = soundById.get(idB)?.label ?? idB;
+    return nameA.localeCompare(nameB);
+  });
 
   return (
     <section className={styles.panel}>

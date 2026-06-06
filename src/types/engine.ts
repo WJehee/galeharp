@@ -36,10 +36,11 @@ export interface HexNode {
   color?: string;
   /** Optional emoji shown on the cell. */
   icon?: string;
-  /** Tags used to auto-match this event to sounds (see src/engine/match.ts). */
-  tags: string[];
-  /** Overall loudness of this event's mix, 0..1. Defaults to 0.7. */
-  intensity?: number;
+  /**
+   * Catalog sounds that play on this event, mapped to their volume (0..1).
+   * Each sound's volume is independent (see src/engine/soundscape.ts).
+   */
+  sounds: Record<string, number>;
   /** Optional per-direction navigation override (direction -> target id). */
   map?: Partial<Record<RollDirection, number>>;
 }

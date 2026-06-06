@@ -6,8 +6,8 @@ import type { HexFlower } from "@/types/engine";
  *
  * Still, crystalline cold sits at the bottom (cell 1) and builds toward a
  * full whiteout blizzard at the top (cell 19), with "steady snowfall" near
- * the center (cell 10). Tags drive the auto-mixed soundscape; `intensity`
- * scales how loud that mix plays.
+ * the center (cell 10). Each cell plays its chosen sounds, each at its own
+ * volume.
  */
 export const WINTER_FLOWER: HexFlower = {
   id: "winter",
@@ -25,8 +25,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "A clear, brilliant cold under a low winter sun.",
       color: "#DCEBF5",
       icon: "🌞",
-      intensity: 0.4,
-      tags: ["clear", "cold", "calm", "day", "winter"],
+      sounds: { birds: 0.4, "walk-in-snow": 0.4, "wind-chimes": 0.4 },
     },
     {
       id: 2,
@@ -34,8 +33,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "A silent, frozen morning rimed in white.",
       color: "#D2E4F0",
       icon: "❄️",
-      intensity: 0.4,
-      tags: ["frost", "cold", "calm", "winter"],
+      sounds: { "walk-in-snow": 0.4, birds: 0.4, "wind-chimes": 0.4 },
     },
     {
       id: 3,
@@ -43,8 +41,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Sharp, dry air under a pale cloudless sky.",
       color: "#C8DEEC",
       icon: "🌤️",
-      intensity: 0.45,
-      tags: ["clear", "cold", "calm", "breeze", "winter"],
+      sounds: { wind: 0.45, "walk-in-snow": 0.45, birds: 0.45 },
     },
     {
       id: 4,
@@ -52,8 +49,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "A thin cold wind whispers over the frozen ground.",
       color: "#BFD6E6",
       icon: "🍃",
-      intensity: 0.45,
-      tags: ["breeze", "wind", "cold", "calm"],
+      sounds: { wind: 0.45, "wind-in-trees": 0.45, "wind-chimes": 0.45 },
     },
     {
       id: 5,
@@ -61,8 +57,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Flat overcast and a damp, penetrating chill.",
       color: "#B2C6D6",
       icon: "☁️",
-      intensity: 0.5,
-      tags: ["overcast", "cold", "calm", "bleak"],
+      sounds: { wind: 0.5, "howling-wind": 0.5, crows: 0.5 },
     },
     {
       id: 6,
@@ -70,8 +65,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Freezing fog hangs in the air and crusts the branches.",
       color: "#C2CFD8",
       icon: "🌫️",
-      intensity: 0.5,
-      tags: ["fog", "cold", "frost", "calm", "eerie", "winter"],
+      sounds: { droplets: 0.5, "walk-in-snow": 0.5, crows: 0.5 },
     },
     {
       id: 7,
@@ -79,8 +73,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Scattered snowflakes drift down through the still air.",
       color: "#CBD8E2",
       icon: "🌨️",
-      intensity: 0.5,
-      tags: ["snow", "cold", "calm", "winter"],
+      sounds: { "walk-in-snow": 0.5, wind: 0.5, "wind-chimes": 0.5 },
     },
     {
       id: 8,
@@ -88,8 +81,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "A bitter, motionless cold that bites at exposed skin.",
       color: "#AEC2D2",
       icon: "🥶",
-      intensity: 0.55,
-      tags: ["cold", "frost", "calm", "bleak", "winter"],
+      sounds: { wind: 0.55, "walk-in-snow": 0.55, crows: 0.55 },
     },
     {
       id: 9,
@@ -97,8 +89,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Soft snow falls quietly, dusting the ground white.",
       color: "#D8E2EC",
       icon: "🌨️",
-      intensity: 0.55,
-      tags: ["snow", "cold", "calm", "wind", "winter"],
+      sounds: { "walk-in-snow": 0.55, wind: 0.55, "wind-in-trees": 0.55 },
     },
     {
       id: 10,
@@ -106,8 +97,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Thick snow falls steadily through the cold, hushed air.",
       color: "#9FB4C6",
       icon: "❄️",
-      intensity: 0.6,
-      tags: ["snow", "cold", "calm", "wind", "winter"],
+      sounds: { "walk-in-snow": 0.6, "howling-wind": 0.6, wind: 0.6 },
     },
     {
       id: 11,
@@ -115,8 +105,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "A cutting wind drives the cold straight through cloaks.",
       color: "#90A6BA",
       icon: "💨",
-      intensity: 0.6,
-      tags: ["wind", "cold", "gale", "breeze", "bleak"],
+      sounds: { "howling-wind": 0.6, wind: 0.6, "wind-chimes": 0.6 },
     },
     {
       id: 12,
@@ -124,8 +113,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Half-frozen rain rattles down and slicks the ground.",
       color: "#82A0AE",
       icon: "🌨️",
-      intensity: 0.65,
-      tags: ["sleet", "rain", "cold", "wet", "wind", "winter"],
+      sounds: { "heavy-rain": 0.65, "howling-wind": 0.65, droplets: 0.65 },
     },
     {
       id: 13,
@@ -133,8 +121,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "A killing cold settles in and everything turns to ice.",
       color: "#BBD2DE",
       icon: "🧊",
-      intensity: 0.65,
-      tags: ["cold", "ice", "frost", "calm", "bleak", "winter"],
+      sounds: { wind: 0.65, "walk-in-snow": 0.65, crows: 0.65 },
     },
     {
       id: 14,
@@ -142,8 +129,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Wind lifts loose snow and sculpts it into drifts.",
       color: "#7A93A6",
       icon: "🌬️",
-      intensity: 0.7,
-      tags: ["wind", "gale", "howling", "snow", "cold", "winter"],
+      sounds: { "howling-wind": 0.7, "walk-in-snow": 0.7, wind: 0.7 },
     },
     {
       id: 15,
@@ -151,8 +137,11 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Dense snow falls fast, burying the land in white.",
       color: "#88A0AE",
       icon: "🌨️",
-      intensity: 0.75,
-      tags: ["snow", "heavy-snow", "cold", "wind", "winter"],
+      sounds: {
+        "walk-in-snow": 0.75,
+        "howling-wind": 0.75,
+        "wind-in-trees": 0.75,
+      },
     },
     {
       id: 16,
@@ -160,8 +149,7 @@ export const WINTER_FLOWER: HexFlower = {
       description: "Freezing rain glazes every surface in cracking ice.",
       color: "#9FB8C2",
       icon: "🧊",
-      intensity: 0.8,
-      tags: ["ice", "sleet", "rain", "cold", "storm", "wind", "winter"],
+      sounds: { "heavy-rain": 0.8, "howling-wind": 0.8, "walk-in-snow": 0.8 },
     },
     {
       id: 17,
@@ -170,16 +158,7 @@ export const WINTER_FLOWER: HexFlower = {
         "Rare lightning flares through the falling snow as thunder rolls.",
       color: "#56697A",
       icon: "⛈️",
-      intensity: 0.85,
-      tags: [
-        "thunder",
-        "thundersnow",
-        "storm",
-        "lightning",
-        "snow",
-        "heavy-snow",
-        "rumble",
-      ],
+      sounds: { thunder: 0.85, "howling-wind": 0.85, "walk-in-snow": 0.85 },
     },
     {
       id: 18,
@@ -187,8 +166,11 @@ export const WINTER_FLOWER: HexFlower = {
       description: "A roaring wind hurls snow sideways in blinding sheets.",
       color: "#3E4E5C",
       icon: "🌪️",
-      intensity: 0.9,
-      tags: ["gale", "howling", "wind", "snow", "heavy-snow", "storm", "bleak"],
+      sounds: {
+        "howling-wind": 0.9,
+        "walk-in-snow": 0.9,
+        "wind-in-trees": 0.9,
+      },
     },
     {
       id: 19,
@@ -197,18 +179,7 @@ export const WINTER_FLOWER: HexFlower = {
         "A total whiteout: shrieking wind, driving snow, and a cold that kills.",
       color: "#2A3640",
       icon: "🌨️",
-      intensity: 1,
-      tags: [
-        "blizzard",
-        "storm",
-        "snow",
-        "heavy-snow",
-        "gale",
-        "howling",
-        "wind",
-        "cold",
-        "ominous",
-      ],
+      sounds: { "howling-wind": 1, "walk-in-snow": 1, wolf: 1 },
     },
   ],
 };

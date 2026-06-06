@@ -1,7 +1,7 @@
 import { SPRING_FLOWER } from "@/data/flowers";
 import { describe, expect, it } from "vitest";
-import { matchSoundscape } from "./match";
 import { getNode, rollFlower } from "./navigate";
+import { buildSoundscape } from "./soundscape";
 
 /** A simple seeded PRNG (mulberry32) for a deterministic play session. */
 function mulberry32(seed: number): () => number {
@@ -31,7 +31,7 @@ describe("playing a season flower", () => {
 
       const node = getNode(SPRING_FLOWER, current);
       expect(node).toBeDefined();
-      const mix = matchSoundscape(node?.tags ?? [], node?.intensity);
+      const mix = buildSoundscape(node?.sounds ?? {});
       expect(Object.keys(mix).length).toBeGreaterThan(0);
     }
 

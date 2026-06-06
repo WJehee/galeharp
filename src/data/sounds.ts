@@ -6,8 +6,8 @@ import type { Sound, SoundCategory } from "@/types/sound";
  * Audio files originate from the Moodist project (https://github.com/remvze/moodist,
  * MIT licensed) and are sourced from Pixabay / CC0. See NOTICE.md for attribution.
  *
- * The `tags` on each sound are authored here for Galeharp and drive the
- * tag-based auto-mixing engine (see src/engine/match.ts).
+ * The `tags` on each sound are descriptive keywords kept for reference and
+ * future search; hex flowers reference sounds directly by id.
  */
 
 interface RawSound {
@@ -604,8 +604,3 @@ export const sounds: Sound[] = categories.flatMap((c) => c.sounds);
 export const soundById: Map<string, Sound> = new Map(
   sounds.map((s) => [s.id, s]),
 );
-
-/** Every distinct tag present in the catalog, sorted. */
-export const allTags: string[] = [
-  ...new Set(sounds.flatMap((s) => s.tags)),
-].sort();

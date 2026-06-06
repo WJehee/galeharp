@@ -73,33 +73,102 @@
   gap: 0.75rem;
 }
 
-.tags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+.empty {
   margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.soundLevels {
+  list-style: none;
+  margin: 0 0 0.6rem;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
-.tag {
-  display: inline-flex;
+.soundLevel {
+  display: grid;
+  grid-template-columns: minmax(5rem, 1fr) minmax(0, 1.4fr) 2.4rem 1.2rem;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.72rem;
-  padding: 0.15rem 0.2rem 0.15rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(88, 166, 255, 0.12);
-  color: var(--accent);
+  gap: 0.4rem;
 }
 
-.tag button {
+.soundLevelName {
+  font-size: 0.78rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.soundLevel input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.soundLevelValue {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.soundLevelRemove {
   background: none;
   border: none;
-  color: inherit;
-  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-size: 1rem;
   line-height: 1;
-  padding: 0 0.2rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.soundLevelRemove:hover {
+  color: #ff7b72;
+}
+
+.soundPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.soundGroup {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.soundGroupTitle {
+  padding: 0;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.soundOption {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  padding: 0.1rem 0;
+  cursor: pointer;
+}
+
+.soundOption input {
+  accent-color: var(--accent);
 }
 
 .previewRow {

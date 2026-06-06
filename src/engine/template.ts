@@ -11,8 +11,7 @@ export function createBlankFlower(name = "New Flower"): HexFlower {
     label: `Cell ${p.id}`,
     description: "",
     color: BLANK_COLOR,
-    tags: [],
-    intensity: 0.7,
+    sounds: {},
   }));
 
   return {

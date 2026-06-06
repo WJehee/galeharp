@@ -6,8 +6,7 @@ import type { HexFlower } from "@/types/engine";
  *
  * Lazy, warm weather sits at the bottom (cell 1) and builds toward a
  * full-blown heat-storm at the top (cell 19), with a "humid haze" near the
- * center (cell 10). Tags drive the auto-mixed soundscape; `intensity` scales
- * how loud that mix plays.
+ * center (cell 10). Each cell plays its chosen sounds, each at its own volume.
  */
 export const SUMMER_FLOWER: HexFlower = {
   id: "summer",
@@ -25,8 +24,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Warm light spills over still meadows and lazy birdsong.",
       color: "#FBE7A2",
       icon: "🌅",
-      intensity: 0.4,
-      tags: ["calm", "warm", "birds", "dawn", "day", "summer"],
+      sounds: { birds: 0.4, crickets: 0.4, "wind-chimes": 0.4 },
     },
     {
       id: 2,
@@ -34,8 +32,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A cloudless sky and dry, radiant heat.",
       color: "#FBE08A",
       icon: "☀️",
-      intensity: 0.4,
-      tags: ["clear", "warm", "heat", "calm", "day", "summer"],
+      sounds: { crickets: 0.4, birds: 0.4, "ceiling-fan": 0.4 },
     },
     {
       id: 3,
@@ -43,8 +40,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Pleasant heat softened by a faint, dry breeze.",
       color: "#F7D77E",
       icon: "🌤️",
-      intensity: 0.45,
-      tags: ["clear", "warm", "breeze", "calm", "day", "summer"],
+      sounds: { birds: 0.45, wind: 0.45, crickets: 0.45 },
     },
     {
       id: 4,
@@ -52,8 +48,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Insects buzz and rasp from every tree in the heat.",
       color: "#EFD080",
       icon: "🦗",
-      intensity: 0.5,
-      tags: ["insects", "warm", "heat", "calm", "trees", "summer"],
+      sounds: { crickets: 0.5, beehive: 0.5, "wind-in-trees": 0.5 },
     },
     {
       id: 5,
@@ -61,8 +56,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A soft, dry wind stirs the long grass.",
       color: "#E6CB86",
       icon: "🍃",
-      intensity: 0.45,
-      tags: ["breeze", "wind", "warm", "calm", "leaves"],
+      sounds: { wind: 0.45, "wind-in-trees": 0.45, "wind-chimes": 0.45 },
     },
     {
       id: 6,
@@ -70,8 +64,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Heavy, drowsy heat with the hum of distant bees.",
       color: "#DEC58A",
       icon: "🐝",
-      intensity: 0.5,
-      tags: ["insects", "warm", "heat", "calm", "day", "summer"],
+      sounds: { crickets: 0.5, beehive: 0.5, birds: 0.5 },
     },
     {
       id: 7,
@@ -79,8 +72,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A pale, hot haze blurs the horizon.",
       color: "#D9C593",
       icon: "🌤️",
-      intensity: 0.5,
-      tags: ["warm", "heat", "haze", "calm", "day"],
+      sounds: { crickets: 0.5, birds: 0.5, "ceiling-fan": 0.5 },
     },
     {
       id: 8,
@@ -88,8 +80,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "The air goes thick and motionless before a change.",
       color: "#CBBE9A",
       icon: "🥵",
-      intensity: 0.55,
-      tags: ["heat", "humid", "calm", "eerie", "summer"],
+      sounds: { crickets: 0.55, beehive: 0.55, "ceiling-fan": 0.55 },
     },
     {
       id: 9,
@@ -97,8 +88,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Tall white clouds pile up over the heat-shimmered land.",
       color: "#C2BBA4",
       icon: "⛅",
-      intensity: 0.55,
-      tags: ["overcast", "warm", "humid", "calm", "wind"],
+      sounds: { wind: 0.55, "wind-in-trees": 0.55, birds: 0.55 },
     },
     {
       id: 10,
@@ -106,8 +96,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Heavy, damp heat presses down under a milky sky.",
       color: "#B0AE9C",
       icon: "🌫️",
-      intensity: 0.6,
-      tags: ["heat", "humid", "haze", "calm", "summer"],
+      sounds: { crickets: 0.6, beehive: 0.6, "ceiling-fan": 0.6 },
     },
     {
       id: 11,
@@ -115,8 +104,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Hot, restless wind kicks up dust across the road.",
       color: "#AEA68E",
       icon: "💨",
-      intensity: 0.6,
-      tags: ["wind", "warm", "gale", "dust", "breeze"],
+      sounds: { wind: 0.6, "howling-wind": 0.6, "wind-in-trees": 0.6 },
     },
     {
       id: 12,
@@ -124,8 +112,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A brief, warm rain steams off the baked ground.",
       color: "#94A78F",
       icon: "🌦️",
-      intensity: 0.6,
-      tags: ["rain", "light-rain", "wet", "warm", "humid", "summer"],
+      sounds: { "light-rain": 0.6, "rain-on-leaves": 0.6, crickets: 0.6 },
     },
     {
       id: 13,
@@ -133,8 +120,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A merciless heatwave bakes everything to silence.",
       color: "#E0A86A",
       icon: "🔥",
-      intensity: 0.7,
-      tags: ["heat", "humid", "bleak", "calm", "summer"],
+      sounds: { crickets: 0.7, beehive: 0.7, "ceiling-fan": 0.7 },
     },
     {
       id: 14,
@@ -142,8 +128,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A hot, howling wind drives grit and dry leaves before it.",
       color: "#9A8C6E",
       icon: "🌬️",
-      intensity: 0.65,
-      tags: ["wind", "gale", "howling", "dust", "heat"],
+      sounds: { "howling-wind": 0.65, wind: 0.65, "wind-in-trees": 0.65 },
     },
     {
       id: 15,
@@ -151,8 +136,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A sudden warm deluge bursts from the swollen clouds.",
       color: "#6E8A78",
       icon: "🌧️",
-      intensity: 0.75,
-      tags: ["heavy-rain", "rain", "downpour", "wet", "water", "summer"],
+      sounds: { "heavy-rain": 0.75, "rain-on-car-roof": 0.75, droplets: 0.75 },
     },
     {
       id: 16,
@@ -160,8 +144,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Silent lightning flickers along the distant horizon.",
       color: "#7A7E66",
       icon: "🌩️",
-      intensity: 0.7,
-      tags: ["lightning", "storm", "heat", "rumble", "eerie", "summer"],
+      sounds: { thunder: 0.7, crickets: 0.7, wind: 0.7 },
     },
     {
       id: 17,
@@ -169,16 +152,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "Lightning cracks and thunder booms over the hot land.",
       color: "#4C5A4E",
       icon: "⛈️",
-      intensity: 0.85,
-      tags: [
-        "thunder",
-        "thunderstorm",
-        "storm",
-        "lightning",
-        "rain",
-        "heavy-rain",
-        "rumble",
-      ],
+      sounds: { thunder: 0.85, "heavy-rain": 0.85, "rain-on-leaves": 0.85 },
     },
     {
       id: 18,
@@ -186,8 +160,7 @@ export const SUMMER_FLOWER: HexFlower = {
       description: "A roaring storm-wind tears the leaves from the trees.",
       color: "#3C4840",
       icon: "🌪️",
-      intensity: 0.9,
-      tags: ["gale", "howling", "wind", "storm", "heavy-rain", "rain"],
+      sounds: { "howling-wind": 0.9, "heavy-rain": 0.9, "wind-in-trees": 0.9 },
     },
     {
       id: 19,
@@ -196,18 +169,7 @@ export const SUMMER_FLOWER: HexFlower = {
         "A violent summer storm: hammering rain, blinding lightning, and a furious wind.",
       color: "#2A332C",
       icon: "🌩️",
-      intensity: 1,
-      tags: [
-        "storm",
-        "thunder",
-        "thunderstorm",
-        "lightning",
-        "gale",
-        "howling",
-        "downpour",
-        "heavy-rain",
-        "ominous",
-      ],
+      sounds: { thunder: 1, "heavy-rain": 1, "howling-wind": 1 },
     },
   ],
 };

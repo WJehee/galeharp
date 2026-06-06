@@ -1,4 +1,4 @@
-import { matchSoundscape } from "@/engine/match";
+import { buildSoundscape } from "@/engine/soundscape";
 import { describe, expect, it } from "vitest";
 import { AUTUMN_FLOWER } from "./autumn";
 import { builtInFlowers } from "./index";
@@ -16,25 +16,20 @@ describe.each(SEASONS.map((f) => [f.name, f] as const))(
       expect(ids).toEqual([...Array(19)].map((_, i) => i + 1));
     });
 
-    it("matches real catalog sounds for every event", () => {
+    it("uses only real catalog sounds for every event", () => {
       for (const node of flower.nodes) {
-        const mix = matchSoundscape(node.tags, node.intensity);
+        const mix = buildSoundscape(node.sounds);
         expect(
           Object.keys(mix).length,
-          `cell ${node.id} (${node.label}) matched no sounds`,
-        ).toBeGreaterThan(0);
+          `cell ${node.id} (${node.label}) has no playable sounds`,
+        ).toBe(Object.keys(node.sounds).length);
+        expect(Object.keys(mix).length).toBeGreaterThan(0);
       }
     });
 
     it("makes the peak event louder than the calm start", () => {
-      const calm = matchSoundscape(
-        flower.nodes[0].tags,
-        flower.nodes[0].intensity,
-      );
-      const peak = matchSoundscape(
-        flower.nodes[18].tags,
-        flower.nodes[18].intensity,
-      );
+      const calm = buildSoundscape(flower.nodes[0].sounds);
+      const peak = buildSoundscape(flower.nodes[18].sounds);
       const loudest = (mix: Record<string, number>) =>
         Math.max(...Object.values(mix));
       expect(loudest(peak)).toBeGreaterThan(loudest(calm));

@@ -6,8 +6,7 @@ import type { HexFlower } from "@/types/engine";
  *
  * Crisp, golden weather sits at the bottom (cell 1) and builds toward a wild
  * autumn gale at the top (cell 19), with "grey drizzle" near the center
- * (cell 10). Tags drive the auto-mixed soundscape; `intensity` scales how
- * loud that mix plays.
+ * (cell 10). Each cell plays its chosen sounds, each at its own volume.
  */
 export const AUTUMN_FLOWER: HexFlower = {
   id: "autumn",
@@ -25,8 +24,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Low warm sun glows through turning leaves.",
       color: "#E8B86A",
       icon: "🍂",
-      intensity: 0.4,
-      tags: ["calm", "warm", "leaves", "day", "autumn"],
+      sounds: { birds: 0.4, "walk-on-leaves": 0.4, "wind-in-trees": 0.4 },
     },
     {
       id: 2,
@@ -34,8 +32,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A cool, bright day with a sharp clean edge to the air.",
       color: "#E0AE5E",
       icon: "🌤️",
-      intensity: 0.4,
-      tags: ["clear", "cold", "calm", "breeze", "day", "autumn"],
+      sounds: { birds: 0.4, wind: 0.4, "walk-on-leaves": 0.4 },
     },
     {
       id: 3,
@@ -43,8 +40,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Dry leaves skitter and whisper across the path.",
       color: "#D6A258",
       icon: "🍁",
-      intensity: 0.45,
-      tags: ["leaves", "breeze", "wind", "calm", "trees", "autumn"],
+      sounds: { "walk-on-leaves": 0.45, "wind-in-trees": 0.45, wind: 0.45 },
     },
     {
       id: 4,
@@ -52,8 +48,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Still, mellow air over stubbled fields and ripe orchards.",
       color: "#CC9852",
       icon: "🌾",
-      intensity: 0.45,
-      tags: ["calm", "warm", "day", "autumn"],
+      sounds: { birds: 0.45, wind: 0.45, crickets: 0.45 },
     },
     {
       id: 5,
@@ -61,8 +56,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A brisk breeze sends leaves spinning down.",
       color: "#BE9056",
       icon: "🍃",
-      intensity: 0.5,
-      tags: ["breeze", "wind", "leaves", "cold", "calm"],
+      sounds: { wind: 0.5, "wind-in-trees": 0.5, "walk-on-leaves": 0.5 },
     },
     {
       id: 6,
@@ -70,8 +64,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Grey cloud settles in and the warmth drains away.",
       color: "#A89564",
       icon: "☁️",
-      intensity: 0.5,
-      tags: ["overcast", "cold", "calm", "wind"],
+      sounds: { wind: 0.5, "howling-wind": 0.5, crows: 0.5 },
     },
     {
       id: 7,
@@ -79,8 +72,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A raw dampness clings to everything beneath low cloud.",
       color: "#9C9468",
       icon: "🌥️",
-      intensity: 0.5,
-      tags: ["overcast", "wet", "cold", "calm"],
+      sounds: { droplets: 0.5, wind: 0.5, crows: 0.5 },
     },
     {
       id: 8,
@@ -88,8 +80,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Thick cold fog smothers the fields and muffles all sound.",
       color: "#AFB09E",
       icon: "🌫️",
-      intensity: 0.5,
-      tags: ["fog", "droplets", "wet", "cold", "calm", "eerie", "autumn"],
+      sounds: { droplets: 0.5, crows: 0.5, owl: 0.5 },
     },
     {
       id: 9,
@@ -97,8 +88,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A fine cold drizzle beads on fallen leaves.",
       color: "#8C9476",
       icon: "🌦️",
-      intensity: 0.55,
-      tags: ["drizzle", "light-rain", "rain", "wet", "cold", "calm"],
+      sounds: { "light-rain": 0.55, "rain-on-leaves": 0.55, droplets: 0.55 },
     },
     {
       id: 10,
@@ -106,16 +96,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Steady cold drizzle under a flat, sunless sky.",
       color: "#6E7A68",
       icon: "🌧️",
-      intensity: 0.6,
-      tags: [
-        "rain",
-        "light-rain",
-        "drizzle",
-        "wet",
-        "cold",
-        "overcast",
-        "autumn",
-      ],
+      sounds: { "light-rain": 0.6, "rain-on-window": 0.6, droplets: 0.6 },
     },
     {
       id: 11,
@@ -123,8 +104,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A cold wind cuts across the open ground.",
       color: "#7A8270",
       icon: "💨",
-      intensity: 0.6,
-      tags: ["wind", "cold", "gale", "breeze", "trees"],
+      sounds: { wind: 0.6, "howling-wind": 0.6, "wind-in-trees": 0.6 },
     },
     {
       id: 12,
@@ -132,8 +112,11 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Cold rain falls without pause, soaking the leaf-litter.",
       color: "#5E6A5C",
       icon: "🌧️",
-      intensity: 0.65,
-      tags: ["rain", "wet", "cold", "overcast", "water", "autumn"],
+      sounds: {
+        "light-rain": 0.65,
+        "heavy-rain": 0.65,
+        "rain-on-car-roof": 0.65,
+      },
     },
     {
       id: 13,
@@ -141,8 +124,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A still, biting cold leaves a white rime by morning.",
       color: "#C4D0C2",
       icon: "❄️",
-      intensity: 0.55,
-      tags: ["frost", "cold", "calm", "bleak", "winter"],
+      sounds: { wind: 0.55, "walk-on-leaves": 0.55, crows: 0.55 },
     },
     {
       id: 14,
@@ -150,8 +132,11 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Howling wind tears the last leaves from the trees.",
       color: "#586252",
       icon: "🌬️",
-      intensity: 0.7,
-      tags: ["wind", "gale", "howling", "leaves", "trees", "autumn"],
+      sounds: {
+        "howling-wind": 0.7,
+        "wind-in-trees": 0.7,
+        "walk-on-leaves": 0.7,
+      },
     },
     {
       id: 15,
@@ -159,8 +144,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A cold, drenching downpour slants across the land.",
       color: "#46524A",
       icon: "🌧️",
-      intensity: 0.75,
-      tags: ["heavy-rain", "rain", "downpour", "wet", "cold", "water"],
+      sounds: { "heavy-rain": 0.75, "rain-on-car-roof": 0.75, droplets: 0.75 },
     },
     {
       id: 16,
@@ -168,8 +152,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "Half-frozen rain rattles down on a freezing wind.",
       color: "#9CA8AA",
       icon: "🌨️",
-      intensity: 0.7,
-      tags: ["sleet", "rain", "cold", "wind", "wet", "winter"],
+      sounds: { "heavy-rain": 0.7, "howling-wind": 0.7, droplets: 0.7 },
     },
     {
       id: 17,
@@ -177,16 +160,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A cold front breaks in thunder and lashing rain.",
       color: "#36423A",
       icon: "⛈️",
-      intensity: 0.85,
-      tags: [
-        "thunder",
-        "thunderstorm",
-        "storm",
-        "lightning",
-        "rain",
-        "heavy-rain",
-        "rumble",
-      ],
+      sounds: { thunder: 0.85, "heavy-rain": 0.85, "rain-on-leaves": 0.85 },
     },
     {
       id: 18,
@@ -194,8 +168,7 @@ export const AUTUMN_FLOWER: HexFlower = {
       description: "A roaring storm-wind drives rain and debris before it.",
       color: "#2C362E",
       icon: "🌪️",
-      intensity: 0.9,
-      tags: ["gale", "howling", "wind", "storm", "heavy-rain", "rain", "bleak"],
+      sounds: { "howling-wind": 0.9, "heavy-rain": 0.9, crows: 0.9 },
     },
     {
       id: 19,
@@ -204,18 +177,7 @@ export const AUTUMN_FLOWER: HexFlower = {
         "A wild equinoctial storm: thunder, freezing deluge, and a wind that flattens the reeds.",
       color: "#1E2620",
       icon: "🌩️",
-      intensity: 1,
-      tags: [
-        "storm",
-        "thunder",
-        "thunderstorm",
-        "lightning",
-        "gale",
-        "howling",
-        "downpour",
-        "heavy-rain",
-        "ominous",
-      ],
+      sounds: { thunder: 1, "heavy-rain": 1, "howling-wind": 1 },
     },
   ],
 };

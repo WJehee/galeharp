@@ -1,3 +1,4 @@
+import { soundById } from "@/data/sounds";
 import { getNode } from "@/engine/navigate";
 import { useEngineStore } from "@/stores/engine";
 import styles from "./RollControls.module.css";
@@ -32,11 +33,11 @@ export function RollControls() {
         {node?.description ? (
           <p className={styles.description}>{node.description}</p>
         ) : null}
-        {node?.tags?.length ? (
+        {node && Object.keys(node.sounds).length ? (
           <ul className={styles.tags}>
-            {node.tags.map((tag) => (
-              <li key={tag} className={styles.tag}>
-                {tag}
+            {Object.keys(node.sounds).map((id) => (
+              <li key={id} className={styles.tag}>
+                {soundById.get(id)?.label ?? id}
               </li>
             ))}
           </ul>
