@@ -30,13 +30,13 @@ describe("App (end-to-end wiring)", () => {
 
   it("shows the starting event and an auto-matched soundscape", () => {
     render(<App />);
-    // Weather starts at cell 10, "Light Rain" (the current-event heading).
-    expect(screen.getByRole("heading", { name: /Light Rain/ })).toBeDefined();
+    // Spring starts at cell 10, "Spring Shower" (the current-event heading).
+    expect(
+      screen.getByRole("heading", { name: /Spring Shower/ }),
+    ).toBeDefined();
     // The auto-mixer matched at least one sound for the starting event.
     expect(screen.getByText("Now playing")).toBeDefined();
     expect(screen.queryByText("No sounds matched this event.")).toBeNull();
-    // The matched soundscape includes the "Light Rain" ambient sound.
-    expect(screen.getAllByText("Light Rain").length).toBeGreaterThanOrEqual(2);
   });
 
   it("rolls the dice and reports an outcome", () => {

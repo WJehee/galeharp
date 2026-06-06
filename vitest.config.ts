@@ -1,5 +1,5 @@
 import { URL, fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
@@ -10,5 +10,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
+    // Ignore the Nix dev-shell's cached copy of the repo under .direnv,
+    // otherwise vitest discovers and tries to run its stale test files.
+    exclude: [...configDefaults.exclude, "**/.direnv/**"],
   },
 });

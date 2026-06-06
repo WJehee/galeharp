@@ -1,4 +1,4 @@
-import { WEATHER_FLOWER } from "@/data/flowers";
+import { SPRING_FLOWER } from "@/data/flowers";
 import { type RollOutcome, rollFlower } from "@/engine/navigate";
 import type { HexFlower } from "@/types/engine";
 import { create } from "zustand";
@@ -21,9 +21,9 @@ interface EngineState {
 }
 
 export const useEngineStore = create<EngineState>()((set, get) => ({
-  flower: WEATHER_FLOWER,
-  currentId: WEATHER_FLOWER.start,
-  history: [WEATHER_FLOWER.start],
+  flower: SPRING_FLOWER,
+  currentId: SPRING_FLOWER.start,
+  history: [SPRING_FLOWER.start],
   lastOutcome: null,
 
   roll() {

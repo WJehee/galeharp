@@ -1,4 +1,4 @@
-import { WEATHER_FLOWER } from "@/data/flowers";
+import { SPRING_FLOWER } from "@/data/flowers";
 import { describe, expect, it } from "vitest";
 import { matchSoundscape } from "./match";
 import { getNode, rollFlower } from "./navigate";
@@ -15,21 +15,21 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-describe("playing the weather flower", () => {
+describe("playing a season flower", () => {
   it("stays on valid cells and always has a soundscape over a long walk", () => {
     const rng = mulberry32(12345);
-    let current = WEATHER_FLOWER.start;
+    let current = SPRING_FLOWER.start;
     const visited = new Set<number>([current]);
 
     for (let step = 0; step < 500; step++) {
-      const outcome = rollFlower(WEATHER_FLOWER, current, rng);
+      const outcome = rollFlower(SPRING_FLOWER, current, rng);
       expect(outcome.to).toBeGreaterThanOrEqual(1);
       expect(outcome.to).toBeLessThanOrEqual(19);
 
       current = outcome.to;
       visited.add(current);
 
-      const node = getNode(WEATHER_FLOWER, current);
+      const node = getNode(SPRING_FLOWER, current);
       expect(node).toBeDefined();
       const mix = matchSoundscape(node?.tags ?? [], node?.intensity);
       expect(Object.keys(mix).length).toBeGreaterThan(0);

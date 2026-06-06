@@ -1,20 +1,20 @@
-import { WEATHER_FLOWER } from "@/data/flowers";
+import { SPRING_FLOWER } from "@/data/flowers";
 import { describe, expect, it } from "vitest";
 import { exportFlower, parseFlower } from "./serialize";
 
 describe("flower serialization", () => {
   it("round-trips a flower through export/parse", () => {
-    const json = exportFlower(WEATHER_FLOWER);
+    const json = exportFlower(SPRING_FLOWER);
     const parsed = parseFlower(json);
-    expect(parsed.name).toBe(WEATHER_FLOWER.name);
-    expect(parsed.roll).toBe(WEATHER_FLOWER.roll);
-    expect(parsed.start).toBe(WEATHER_FLOWER.start);
-    expect(parsed.nodes).toHaveLength(WEATHER_FLOWER.nodes.length);
-    expect(parsed.nodes[0].tags).toEqual(WEATHER_FLOWER.nodes[0].tags);
+    expect(parsed.name).toBe(SPRING_FLOWER.name);
+    expect(parsed.roll).toBe(SPRING_FLOWER.roll);
+    expect(parsed.start).toBe(SPRING_FLOWER.start);
+    expect(parsed.nodes).toHaveLength(SPRING_FLOWER.nodes.length);
+    expect(parsed.nodes[0].tags).toEqual(SPRING_FLOWER.nodes[0].tags);
   });
 
   it("strips the builtIn flag on import", () => {
-    const parsed = parseFlower(exportFlower(WEATHER_FLOWER));
+    const parsed = parseFlower(exportFlower(SPRING_FLOWER));
     expect(parsed.builtIn).toBe(false);
   });
 
