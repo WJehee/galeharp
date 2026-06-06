@@ -54,6 +54,26 @@ Build a static bundle with Nix:
 nix build      # output in ./result (static site)
 ```
 
+### Hosting on NixOS
+
+The flake exposes `nixosModules.default`, which publishes the built site to
+`/var/www/galeharp`. It does not configure a web server: point the document
+root of whatever HTTP(S) server already runs on the host at that folder.
+
+```nix
+{
+  inputs.galeharp.url = "github:wjehee/galeharp";
+
+  # in your NixOS configuration:
+  imports = [ galeharp.nixosModules.default ];
+  services.galeharp.enable = true;
+  # services.galeharp.webRoot defaults to "/var/www/galeharp"
+
+  # example: an nginx vhost already managed elsewhere
+  services.nginx.virtualHosts."galeharp.example.com".root = "/var/www/galeharp";
+}
+```
+
 ## Usage
 
 - **Roll** moves the token across the flower; the mix crossfades to the new event.

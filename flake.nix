@@ -36,5 +36,12 @@
                 runHook postInstall
             '';
         };
+
+        # NixOS module: publishes the built site to /var/www/galeharp so an
+        # HTTP(S) server already running on the host can serve it.
+        nixosModules.default = { pkgs, lib, ... }: {
+            imports = [ ./nix/module.nix ];
+            services.galeharp.package = lib.mkDefault self.packages.${pkgs.system}.default;
+        };
     };
 }
