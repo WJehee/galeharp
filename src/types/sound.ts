@@ -25,3 +25,18 @@ export interface SoundCategory {
   title: string;
   sounds: Sound[];
 }
+
+/**
+ * A named ambience preset: a fixed set of catalog sounds that plays as its
+ * own layer alongside the weather soundscape (e.g. a dungeon drone bed).
+ */
+export interface AmbiencePreset {
+  /** Stable unique id. */
+  id: string;
+  /** Human-readable name shown in the picker. */
+  label: string;
+  /** Short description shown under the picker. */
+  description?: string;
+  /** Catalog sounds in this preset, mapped to their volume (0..1). */
+  sounds: Record<string, number>;
+}

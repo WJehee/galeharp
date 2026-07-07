@@ -26,7 +26,7 @@ export function Editor({
 }: EditorProps) {
   const [draft, setDraft] = useState<HexFlower>(() => structuredClone(initial));
   const [selectedId, setSelectedId] = useState<number>(initial.start);
-  const applyMix = useSoundStore((s) => s.applyMix);
+  const applyWeather = useSoundStore((s) => s.applyWeather);
 
   const node = getNode(draft, selectedId);
 
@@ -59,7 +59,7 @@ export function Editor({
 
   const previewNode = () => {
     if (!node) return;
-    applyMix(buildSoundscape(node.sounds));
+    applyWeather(buildSoundscape(node.sounds));
   };
 
   const selectedSounds = node ? Object.entries(node.sounds) : [];

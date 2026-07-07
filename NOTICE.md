@@ -4,7 +4,8 @@ Galeharp bundles and adapts work from other open-source projects.
 
 ## Ambient sounds (Moodist)
 
-The audio files under `public/sounds/` and the sound catalog they populate are
+The audio files under `public/sounds/` (except `public/sounds/drones/` and
+`public/sounds/town/`, see below) and the sound catalog they populate are
 sourced from the **Moodist** project:
 
 - Repository: https://github.com/remvze/moodist
@@ -41,6 +42,32 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Drone sounds (John Bartmann)
+
+The audio files under `public/sounds/drones/` are a selection from
+**100 Ambient Atmospheric Soundtracks: Straylight Drones Collection** by
+John Bartmann:
+
+- Source: https://freemusicarchive.org/music/John_Bartmann/100-ambient-atmospheric-soundtracks-straylight-drones-collection
+- License: CC0 1.0 Universal (public domain), no attribution required;
+  credited here as a courtesy.
+- The files are re-encoded (128 kbps MP3) from the originals; labels and
+  `tags` in `src/data/sounds.ts` are authored for Galeharp.
+
+## Town sounds (Freesound)
+
+The audio files under `public/sounds/town/` are CC0 recordings from
+**Freesound**:
+
+- `medieval-market.mp3`: "The sound environment of a festival of medieval
+  culture" by hobonski, https://freesound.org/s/703642/
+- `blacksmith.mp3`: "Hammer and anvil" by Duasun,
+  https://freesound.org/s/321889/
+- License: CC0 1.0 Universal (public domain), no attribution required;
+  credited here as a courtesy.
+- The files are the HQ MP3 previews served by Freesound; labels and
+  `tags` in `src/data/sounds.ts` are authored for Galeharp.
 
 ## Hex Flower Engine concept
 

@@ -1,3 +1,4 @@
+import { AmbiencePicker } from "@/components/AmbiencePicker";
 import { Editor } from "@/components/Editor";
 import { FlowerPicker } from "@/components/FlowerPicker";
 import { HexFlowerBoard } from "@/components/HexFlowerBoard";
@@ -152,6 +153,7 @@ export function App() {
           </div>
           <aside className={styles.sidebar}>
             <RollControls />
+            <AmbiencePicker />
             <NowPlaying />
           </aside>
         </main>

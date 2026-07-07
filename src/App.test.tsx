@@ -45,6 +45,25 @@ describe("App (end-to-end wiring)", () => {
     expect(screen.getByText(/Rolled/)).toBeDefined();
   });
 
+  it("layers an ambience preset over the weather and can silence it again", () => {
+    render(<App />);
+    // Return to the flower's start cell (Spring Shower) so the weather
+    // layer is deterministic regardless of earlier rolls.
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    const picker = screen.getByRole("combobox", { name: /Preset/ });
+
+    fireEvent.change(picker, { target: { value: "ruins-dungeons" } });
+    // The drone layer joins the weather sounds in the live mix.
+    expect(screen.getByText("Lost Souls")).toBeDefined();
+    // The weather layer is still there alongside it (the label also shows
+    // as a tag on the current event, hence getAllByText).
+    expect(screen.getAllByText("Light Rain").length).toBeGreaterThan(0);
+
+    fireEvent.change(picker, { target: { value: "none" } });
+    expect(screen.queryByText("Lost Souls")).toBeNull();
+    expect(screen.getAllByText("Light Rain").length).toBeGreaterThan(0);
+  });
+
   it("opens the editor and can cancel back to the runner", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));

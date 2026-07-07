@@ -14,12 +14,12 @@ import { useEffect } from "react";
 export function useAutoMix(): void {
   const flower = useEngineStore((s) => s.flower);
   const currentId = useEngineStore((s) => s.currentId);
-  const applyMix = useSoundStore((s) => s.applyMix);
+  const applyWeather = useSoundStore((s) => s.applyWeather);
 
   useEffect(() => {
     const node = getNode(flower, currentId);
     if (!node) return;
     const target = buildSoundscape(node.sounds);
-    applyMix(target);
-  }, [flower, currentId, applyMix]);
+    applyWeather(target);
+  }, [flower, currentId, applyWeather]);
 }

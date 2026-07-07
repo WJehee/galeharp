@@ -21,3 +21,19 @@ export function buildSoundscape(sounds: Record<string, number>): Mix {
   }
   return mix;
 }
+
+/**
+ * Merge several layers into one playable mix.
+ *
+ * When the same sound appears in more than one layer (e.g. droplets in both
+ * the weather and an ambience preset), the loudest layer wins.
+ */
+export function mergeMixes(...layers: Mix[]): Mix {
+  const merged: Mix = {};
+  for (const layer of layers) {
+    for (const [id, volume] of Object.entries(layer)) {
+      merged[id] = Math.max(merged[id] ?? 0, volume);
+    }
+  }
+  return merged;
+}

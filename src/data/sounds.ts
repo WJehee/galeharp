@@ -4,7 +4,10 @@ import type { Sound, SoundCategory } from "@/types/sound";
  * The bundled ambient sound catalog.
  *
  * Audio files originate from the Moodist project (https://github.com/remvze/moodist,
- * MIT licensed) and are sourced from Pixabay / CC0. See NOTICE.md for attribution.
+ * MIT licensed) and are sourced from Pixabay / CC0. The "drones" category is
+ * sourced from John Bartmann's Straylight Drones collection (CC0), and the
+ * "town" category from CC0 recordings on Freesound. See NOTICE.md for
+ * attribution.
  *
  * The `tags` on each sound are descriptive keywords kept for reference and
  * future search; hex flowers reference sounds directly by id.
@@ -572,6 +575,92 @@ export const categories: SoundCategory[] = [
       label: "Fireworks",
       file: "fireworks.mp3",
       tags: ["fireworks", "festive", "explosions", "celebration", "night"],
+    },
+  ]),
+
+  buildCategory("town", "Town", [
+    {
+      id: "medieval-market",
+      label: "Medieval Market",
+      file: "medieval-market.mp3",
+      tags: [
+        "market",
+        "medieval",
+        "town",
+        "crowd",
+        "chatter",
+        "festival",
+        "village",
+      ],
+    },
+    {
+      id: "blacksmith",
+      label: "Blacksmith",
+      file: "blacksmith.mp3",
+      tags: ["blacksmith", "anvil", "hammer", "forge", "metal", "town", "work"],
+    },
+  ]),
+
+  buildCategory("drones", "Drones", [
+    {
+      id: "above-the-clouds",
+      label: "Above the Clouds",
+      file: "above-the-clouds.mp3",
+      tags: ["drone", "ambient", "airy", "bright", "sky", "calm", "dreamy"],
+    },
+    {
+      id: "memory-shores",
+      label: "Memory Shores",
+      file: "memory-shores.mp3",
+      tags: ["drone", "ambient", "nostalgic", "calm", "soft", "melancholy"],
+    },
+    {
+      id: "ethereal-moments",
+      label: "Ethereal Moments",
+      file: "ethereal-moments.mp3",
+      tags: ["drone", "ambient", "ethereal", "calm", "dreamy", "soothing"],
+    },
+    {
+      id: "healing-ground",
+      label: "Healing Ground",
+      file: "healing-ground.mp3",
+      tags: ["drone", "ambient", "meditation", "calm", "warm", "soothing"],
+    },
+    {
+      id: "foggy-trees",
+      label: "Foggy Trees",
+      file: "foggy-trees.mp3",
+      tags: ["drone", "ambient", "fog", "forest", "misty", "mysterious"],
+    },
+    {
+      id: "murky-midnight",
+      label: "Murky Midnight",
+      file: "murky-midnight.mp3",
+      tags: ["drone", "ambient", "dark", "night", "eerie", "tense"],
+    },
+    {
+      id: "ominous-night",
+      label: "Ominous Night",
+      file: "ominous-night.mp3",
+      tags: ["drone", "ambient", "ominous", "dark", "night", "dread"],
+    },
+    {
+      id: "lost-souls",
+      label: "Lost Souls",
+      file: "lost-souls.mp3",
+      tags: ["drone", "ambient", "eerie", "haunting", "ghostly", "bleak"],
+    },
+    {
+      id: "nebulae",
+      label: "Nebulae",
+      file: "nebulae.mp3",
+      tags: ["drone", "ambient", "space", "sci-fi", "vast", "deep", "calm"],
+    },
+    {
+      id: "starbeams",
+      label: "Starbeams",
+      file: "starbeams.mp3",
+      tags: ["drone", "ambient", "space", "shimmering", "night", "dreamy"],
     },
   ]),
 
