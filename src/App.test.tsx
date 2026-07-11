@@ -52,7 +52,7 @@ describe("App (end-to-end wiring)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
     const picker = screen.getByRole("combobox", { name: /Preset/ });
 
-    fireEvent.change(picker, { target: { value: "ruins-dungeons" } });
+    fireEvent.change(picker, { target: { value: "ruin" } });
     // The drone layer joins the weather sounds in the live mix.
     expect(screen.getByText("Lost Souls")).toBeDefined();
     // The weather layer is still there alongside it (the label also shows

@@ -4,9 +4,9 @@ Galeharp bundles and adapts work from other open-source projects.
 
 ## Ambient sounds (Moodist)
 
-The audio files under `public/sounds/` (except `public/sounds/drones/` and
-`public/sounds/town/`, see below) and the sound catalog they populate are
-sourced from the **Moodist** project:
+The audio files under `public/sounds/` (except `public/sounds/drones/`,
+`public/sounds/town/` and `public/sounds/dungeon/`, see below) and the sound
+catalog they populate are sourced from the **Moodist** project:
 
 - Repository: https://github.com/remvze/moodist
 - License: MIT, Copyright (c) 2023 MAZE
@@ -55,19 +55,28 @@ John Bartmann:
 - The files are re-encoded (128 kbps MP3) from the originals; labels and
   `tags` in `src/data/sounds.ts` are authored for Galeharp.
 
-## Town sounds (Freesound)
+## Town and dungeon sounds (Freesound)
 
-The audio files under `public/sounds/town/` are CC0 recordings from
-**Freesound**:
+The audio files under `public/sounds/town/` and `public/sounds/dungeon/` are
+CC0 recordings from **Freesound**:
 
-- `medieval-market.mp3`: "The sound environment of a festival of medieval
+- `town/medieval-market.mp3`: "The sound environment of a festival of medieval
   culture" by hobonski, https://freesound.org/s/703642/
-- `blacksmith.mp3`: "Hammer and anvil" by Duasun,
+- `town/blacksmith.mp3`: "Hammer and anvil" by Duasun,
   https://freesound.org/s/321889/
+- `town/tavern.mp3`: "background_chatter_tavern.wav" by dazzamoo,
+  https://freesound.org/s/651364/
+- `town/village-square.mp3`: "medieval_village_atmosphere.wav" by ramonmineiro,
+  https://freesound.org/s/578072/
+- `town/church-bells.mp3`: "Southend Distant Church Bells 1" by
+  Cheeseheadburger, https://freesound.org/s/244517/
+- `dungeon/torch.mp3`: "torch ambience loop" by LordStirling,
+  https://freesound.org/s/483692/ (trimmed to a two-minute loop)
 - License: CC0 1.0 Universal (public domain), no attribution required;
   credited here as a courtesy.
-- The files are the HQ MP3 previews served by Freesound; labels and
-  `tags` in `src/data/sounds.ts` are authored for Galeharp.
+- The files are the HQ MP3 previews served by Freesound (the torch loop is
+  trimmed); labels and `tags` in `src/data/sounds.ts` are authored for
+  Galeharp.
 
 ## Hex Flower Engine concept
 

@@ -599,6 +599,33 @@ export const categories: SoundCategory[] = [
       file: "blacksmith.mp3",
       tags: ["blacksmith", "anvil", "hammer", "forge", "metal", "town", "work"],
     },
+    {
+      id: "tavern",
+      label: "Tavern",
+      file: "tavern.mp3",
+      tags: ["tavern", "inn", "chatter", "crowd", "indoor", "cozy", "social"],
+    },
+    {
+      id: "village-square",
+      label: "Village Square",
+      file: "village-square.mp3",
+      tags: ["village", "square", "chatter", "people", "countryside", "day"],
+    },
+    {
+      id: "church-bells",
+      label: "Church Bells",
+      file: "church-bells.mp3",
+      tags: ["bells", "church", "town", "distant", "solemn", "day"],
+    },
+  ]),
+
+  buildCategory("dungeon", "Dungeon", [
+    {
+      id: "torch",
+      label: "Torch",
+      file: "torch.mp3",
+      tags: ["torch", "fire", "flame", "crackle", "dungeon", "dark", "indoor"],
+    },
   ]),
 
   buildCategory("drones", "Drones", [

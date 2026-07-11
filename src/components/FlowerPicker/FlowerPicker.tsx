@@ -1,17 +1,20 @@
+import type { FlowerGroup } from "@/data/flowers";
 import type { HexFlower } from "@/types/engine";
 import styles from "./FlowerPicker.module.css";
 
 interface FlowerPickerProps {
-  flowers: HexFlower[];
+  /** Groups shown as separate sections; empty groups are hidden. */
+  groups: FlowerGroup[];
   currentFlowerId: string;
   onSelect: (flower: HexFlower) => void;
 }
 
 export function FlowerPicker({
-  flowers,
+  groups,
   currentFlowerId,
   onSelect,
 }: FlowerPickerProps) {
+  const flowers = groups.flatMap((g) => g.flowers);
   return (
     <label className={styles.wrapper}>
       <span className={styles.label}>Table</span>
@@ -23,12 +26,17 @@ export function FlowerPicker({
           if (flower) onSelect(flower);
         }}
       >
-        {flowers.map((flower) => (
-          <option key={flower.id} value={flower.id}>
-            {flower.name}
-            {flower.builtIn ? "" : " (custom)"}
-          </option>
-        ))}
+        {groups
+          .filter((g) => g.flowers.length > 0)
+          .map((group) => (
+            <optgroup key={group.id} label={group.label}>
+              {group.flowers.map((flower) => (
+                <option key={flower.id} value={flower.id}>
+                  {flower.name}
+                </option>
+              ))}
+            </optgroup>
+          ))}
       </select>
     </label>
   );

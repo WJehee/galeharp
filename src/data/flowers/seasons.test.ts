@@ -1,12 +1,23 @@
 import { buildSoundscape } from "@/engine/soundscape";
 import { describe, expect, it } from "vitest";
 import { AUTUMN_FLOWER } from "./autumn";
-import { builtInFlowers } from "./index";
+import { GREEN_FLOWER } from "./green";
+import { GREY_FLOWER } from "./grey";
+import { HARVEST_FLOWER } from "./harvest";
+import { builtInFlowers, builtInGroups } from "./index";
 import { SPRING_FLOWER } from "./spring";
 import { SUMMER_FLOWER } from "./summer";
 import { WINTER_FLOWER } from "./winter";
 
-const SEASONS = [SPRING_FLOWER, SUMMER_FLOWER, AUTUMN_FLOWER, WINTER_FLOWER];
+const SEASONS = [
+  SPRING_FLOWER,
+  SUMMER_FLOWER,
+  AUTUMN_FLOWER,
+  WINTER_FLOWER,
+  GREY_FLOWER,
+  GREEN_FLOWER,
+  HARVEST_FLOWER,
+];
 
 describe.each(SEASONS.map((f) => [f.name, f] as const))(
   "%s flower",
@@ -45,5 +56,15 @@ describe("seasons registry", () => {
       expect(ids).toContain(flower.id);
       expect(flower.builtIn).toBe(true);
     }
+  });
+
+  it("groups the built-ins into Mythic Bastionland and 4 Seasons", () => {
+    const labels = builtInGroups.map((g) => g.label);
+    expect(labels).toEqual(["Mythic Bastionland", "4 Seasons"]);
+    const mythic = builtInGroups[0].flowers.map((f) => f.id);
+    expect(mythic).toEqual(["mythic-grey", "mythic-green", "mythic-harvest"]);
+    const fourSeasons = builtInGroups[1].flowers.map((f) => f.id);
+    expect(fourSeasons).toEqual(["spring", "summer", "autumn", "winter"]);
+    expect(builtInGroups.flatMap((g) => g.flowers)).toEqual(builtInFlowers);
   });
 });

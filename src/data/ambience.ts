@@ -16,26 +16,73 @@ export const ambiencePresets: AmbiencePreset[] = [
     sounds: {},
   },
   {
-    id: "ruins-dungeons",
-    label: "Ruins & Dungeons",
+    id: "hamlet",
+    label: "Hamlet",
     description:
-      "A haunted underground bed: ghostly drones and dripping water in dark, ruined halls.",
+      "A quiet handful of farmsteads: birdsong, hens in the yard, and livestock in the fields.",
     sounds: {
-      "lost-souls": 0.5,
+      birds: 0.35,
+      chickens: 0.25,
+      sheep: 0.2,
+      cows: 0.15,
+    },
+  },
+  {
+    id: "village",
+    label: "Village",
+    description:
+      "A small village going about its day: voices on the square, the inn, and dogs in the lanes.",
+    sounds: {
+      "village-square": 0.5,
+      tavern: 0.25,
+      chickens: 0.2,
+      "dog-barking": 0.15,
+    },
+  },
+  {
+    id: "town",
+    label: "Town",
+    description:
+      "A living town: market crowds, a blacksmith at the anvil, and bells in the distance.",
+    sounds: {
+      "medieval-market": 0.55,
+      blacksmith: 0.25,
+      "church-bells": 0.2,
+      "dog-barking": 0.1,
+    },
+  },
+  {
+    id: "dungeon",
+    label: "Dungeon",
+    description:
+      "Deep underground: a dark drone, guttering torchlight, and water dripping in the black.",
+    sounds: {
       "murky-midnight": 0.45,
+      torch: 0.4,
       droplets: 0.3,
     },
   },
   {
-    id: "medieval-town",
-    label: "Medieval Town",
+    id: "ruin",
+    label: "Ruin",
     description:
-      "A living town: market crowds, a blacksmith at the anvil, and animals in the streets.",
+      "Broken walls open to the sky: ghostly drones, cold wind, and crows among the stones.",
     sounds: {
-      "medieval-market": 0.6,
-      blacksmith: 0.25,
-      chickens: 0.15,
-      "dog-barking": 0.1,
+      "lost-souls": 0.5,
+      wind: 0.3,
+      crows: 0.2,
+    },
+  },
+  {
+    id: "camping",
+    label: "Camping",
+    description:
+      "A night camp on the road: a crackling fire, crickets, and an owl somewhere in the dark.",
+    sounds: {
+      campfire: 0.6,
+      crickets: 0.35,
+      "wind-in-trees": 0.25,
+      owl: 0.15,
     },
   },
 ];

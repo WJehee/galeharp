@@ -1,0 +1,180 @@
+import { DEFAULT_2D6_DIRECTIONS } from "@/engine/hexflower";
+import type { HexFlower } from "@/types/engine";
+
+/**
+ * Grey Season hex flower (Mythic Bastionland's winter).
+ *
+ * The bleak third of the year: a rare pale sun sits at the bottom (cell 1)
+ * and the weather worsens toward a howling white dark at the top (cell 19),
+ * with the season's ordinary "endless grey" near the center (cell 10). Each
+ * cell plays its chosen sounds, each at its own volume.
+ */
+export const GREY_FLOWER: HexFlower = {
+  id: "mythic-grey",
+  name: "Grey Season",
+  description:
+    "The bleak turn of the year. Frost, fog, and cold rain over silent land, sliding into sleet, snow, and a howling dark.",
+  roll: "2d6",
+  directions: DEFAULT_2D6_DIRECTIONS,
+  start: 10,
+  builtIn: true,
+  nodes: [
+    {
+      id: 1,
+      label: "Pale Sun",
+      description: "A rare, weak sun hangs low over the frozen Realm.",
+      color: "#D8DFE4",
+      icon: "🌥️",
+      sounds: { birds: 0.4, wind: 0.4, "walk-in-snow": 0.4 },
+    },
+    {
+      id: 2,
+      label: "Silent Frost",
+      description: "White rime on every branch and not a breath of wind.",
+      color: "#CFD8DE",
+      icon: "❄️",
+      sounds: { "walk-in-snow": 0.4, "wind-chimes": 0.4, wind: 0.4 },
+    },
+    {
+      id: 3,
+      label: "Bare Branches",
+      description: "Cold air moves through leafless trees under a dull sky.",
+      color: "#C4CFD6",
+      icon: "🌳",
+      sounds: { "wind-in-trees": 0.45, crows: 0.45, wind: 0.45 },
+    },
+    {
+      id: 4,
+      label: "Brief Thaw",
+      description: "A day of weak warmth; meltwater drips from the eaves.",
+      color: "#C9CDCB",
+      icon: "💧",
+      sounds: { droplets: 0.45, wind: 0.45, crows: 0.45 },
+    },
+    {
+      id: 5,
+      label: "Iron Sky",
+      description: "A flat, colorless overcast presses down on the land.",
+      color: "#AEB9C1",
+      icon: "☁️",
+      sounds: { wind: 0.5, "howling-wind": 0.5, crows: 0.5 },
+    },
+    {
+      id: 6,
+      label: "Freezing Fog",
+      description: "Fog crusts the hedges in ice and swallows the road.",
+      color: "#B8C2C6",
+      icon: "🌫️",
+      sounds: { "foggy-trees": 0.5, droplets: 0.5, crows: 0.5 },
+    },
+    {
+      id: 7,
+      label: "Cold Drizzle",
+      description: "A thin, freezing drizzle that soaks through everything.",
+      color: "#A3B2BC",
+      icon: "🌦️",
+      sounds: { "light-rain": 0.5, droplets: 0.5, wind: 0.5 },
+    },
+    {
+      id: 8,
+      label: "Creeping Mist",
+      description: "Grave-cold mist crawls up from the hollows at dusk.",
+      color: "#AAB4B2",
+      icon: "🌫️",
+      sounds: { "foggy-trees": 0.5, owl: 0.5, droplets: 0.5 },
+    },
+    {
+      id: 9,
+      label: "First Snow",
+      description: "Slow, scattered flakes settle on the cold mud.",
+      color: "#C6D2DA",
+      icon: "🌨️",
+      sounds: { "walk-in-snow": 0.55, wind: 0.55, "wind-chimes": 0.55 },
+    },
+    {
+      id: 10,
+      label: "Endless Grey",
+      description: "Cold rain under a sunless sky, day after day.",
+      color: "#8A9AA6",
+      icon: "🌧️",
+      sounds: { "light-rain": 0.6, "rain-on-window": 0.6, droplets: 0.6 },
+    },
+    {
+      id: 11,
+      label: "Bitter Wind",
+      description: "A cutting wind finds every gap in cloak and mail.",
+      color: "#7E909E",
+      icon: "💨",
+      sounds: { "howling-wind": 0.6, wind: 0.6, "wind-chimes": 0.6 },
+    },
+    {
+      id: 12,
+      label: "Icy Sleet",
+      description: "Half-frozen rain rattles down and glazes the road.",
+      color: "#6F8492",
+      icon: "🌨️",
+      sounds: { "heavy-rain": 0.65, "howling-wind": 0.65, droplets: 0.65 },
+    },
+    {
+      id: 13,
+      label: "Deep Frost",
+      description: "A still, killing cold that cracks stone and pond-ice.",
+      color: "#B4C6D0",
+      icon: "🧊",
+      sounds: { wind: 0.65, "walk-in-snow": 0.65, crows: 0.65 },
+    },
+    {
+      id: 14,
+      label: "Moaning Gale",
+      description: "Wind moans over the moors and worries at the shutters.",
+      color: "#5F7280",
+      icon: "🌬️",
+      sounds: { "howling-wind": 0.7, "wind-in-trees": 0.7, wind: 0.7 },
+    },
+    {
+      id: 15,
+      label: "Heavy Snow",
+      description: "Thick snow buries the paths and hushes the Realm.",
+      color: "#8CA0AC",
+      icon: "🌨️",
+      sounds: {
+        "walk-in-snow": 0.75,
+        "howling-wind": 0.75,
+        "wind-in-trees": 0.75,
+      },
+    },
+    {
+      id: 16,
+      label: "Ice Storm",
+      description: "Freezing rain sheathes every branch in cracking glass.",
+      color: "#7A96A2",
+      icon: "🧊",
+      sounds: { "heavy-rain": 0.8, "howling-wind": 0.8, "walk-in-snow": 0.8 },
+    },
+    {
+      id: 17,
+      label: "Winter Thunder",
+      description: "An ill omen: thunder rolls through the falling snow.",
+      color: "#485866",
+      icon: "⛈️",
+      sounds: { thunder: 0.85, "howling-wind": 0.85, "heavy-rain": 0.85 },
+    },
+    {
+      id: 18,
+      label: "Howling Dark",
+      description: "A black storm-night of driven snow and hunting wolves.",
+      color: "#36434E",
+      icon: "🐺",
+      sounds: { "howling-wind": 0.9, wolf: 0.9, "walk-in-snow": 0.9 },
+    },
+    {
+      id: 19,
+      label: "The White Wrath",
+      description:
+        "A whiteout blizzard at the dead of the Grey Season: shrieking wind, driving snow, and a cold that kills.",
+      color: "#232B32",
+      icon: "🌨️",
+      sounds: { "howling-wind": 1, "walk-in-snow": 1, wolf: 1 },
+    },
+  ],
+};

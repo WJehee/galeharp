@@ -4,6 +4,7 @@ import { FlowerPicker } from "@/components/FlowerPicker";
 import { HexFlowerBoard } from "@/components/HexFlowerBoard";
 import { NowPlaying } from "@/components/NowPlaying";
 import { RollControls } from "@/components/RollControls";
+import { builtInGroups } from "@/data/flowers";
 import { parseFlower } from "@/engine/serialize";
 import { cloneFlower, createBlankFlower } from "@/engine/template";
 import { useAutoMix } from "@/hooks/useAutoMix";
@@ -86,7 +87,10 @@ export function App() {
         {editing ? null : (
           <div className={styles.toolbar}>
             <FlowerPicker
-              flowers={allFlowers()}
+              groups={[
+                ...builtInGroups,
+                { id: "custom", label: "Custom", flowers },
+              ]}
               currentFlowerId={flower.id}
               onSelect={loadFlower}
             />
